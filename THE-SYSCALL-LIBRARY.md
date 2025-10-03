@@ -1,8 +1,9 @@
 ## RetrOS doen not have many syscall available, but they are enough to get a pleasant user experience.
  In this article, I will explain hot to use them, what are their parameters and how do they work.
-The syscall function is defined as `syscall(uint32_t eax, uint32_t ebx, uint32_t ecx, uint32_t edx)` in `kernel/kernelAPI.h`.
+The syscall function is defined as `syscall(uint32_t eax, uint32_t ebx, uint32_t ecx, uint32_t edx)`.
 It's called via the **int 0x30**.
- Look at the source code to understand better.
+
+The files that implement and handle syscalls are `kernel/core/syscallHandler.c` and `user/kernelAPI.c`
 
 ### SYSCALL 0: MALLOC
 #### Allocates _ebx_ bytes on RAM, returning the pointer in _eax_
