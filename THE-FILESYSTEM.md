@@ -1,4 +1,6 @@
-#RetrOS supports FAT32 as filesystem. It does not support LFN entries: a name longer than 8+3 will generate an error. 
+# RetrOS supports FAT32 as filesystem. 
+
+It does not support LFN entries: a name longer than 8+3 will generate an error. 
 
 It's defined in `kernel/drivers/files.c`. 
 
