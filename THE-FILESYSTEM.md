@@ -13,7 +13,7 @@ The filesystem driver is divided in 3 parts:
 2. **Main functions**: `new`, `open`, `rename`, `delete`. Handle most of the work. Rely on the internal functions to avoid code repetition. 
 3. **User functions**: all the functions defined in `kernel/files.h`. They are often just a wrapper for the main functions. 
 
-Trivia 1: the filesystem **does not pad names with spaces, but with 0s**. For example, `file.txt` is stored as 'file\0\0\0.text' and not as 'file   .txt'. This small difference makes it impossible to mount correclty the drive and modify it via Windows/Linux, as the added files are there but are unreadable from RetrOS. 
+Trivia 1: the filesystem **does not pad names with spaces, but with 0s**. For example, `file.txt` is stored as  `"file\0\0\0.text"`and not as `"file   .text"`. This small difference makes it impossible to mount correclty the drive and modify it via Windows/Linux, as the added files are there but are unreadable from RetrOS. 
 
 Trivia 2: the OS's files are **OUTSIDE** the filesystem. They are instead located in the 96 reserved sectors before the FAT. That's why my OS would be invulnerable to a 'rm -rf /' because the OS would remain untouched, but your files won't. You can't corrupt the OS via the shell alone. 
 
